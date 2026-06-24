@@ -1,0 +1,4 @@
+Config/*.local.json
+Config/tenant.json
+Output/*
+!Output/.gitkeep

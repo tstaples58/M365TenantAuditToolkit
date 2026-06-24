@@ -1,0 +1,27 @@
+{
+  "tenantId": "11111111-2222-3333-4444-555555555555",
+  "organizationName": "Contoso",
+  "reportOutputPath": "Output",
+  "exchangeOrganization": "contoso.onmicrosoft.com",
+  "sharePointAdminUrl": "https://contoso-admin.sharepoint.com",
+  "workloads": [
+    "EntraCore",
+    "PrivilegedAccess",
+    "ConditionalAccess",
+    "AppCredentials",
+    "ExchangeOnline",
+    "Teams",
+    "SharePoint",
+    "LicenseAndDomains"
+  ],
+  "graphScopes": [
+    "Application.Read.All",
+    "Directory.Read.All",
+    "Domain.Read.All",
+    "Group.Read.All",
+    "Organization.Read.All",
+    "Policy.Read.All",
+    "RoleManagement.Read.Directory",
+    "User.Read.All"
+  ]
+}
