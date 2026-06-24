@@ -1,4 +1,25 @@
-Config/*.local.json
+# Local tenant configs
 Config/tenant.json
+Config/*.local.json
+config/tenant.json
+config/*.local.json
+
+# Output and reports
 Output/*
 !Output/.gitkeep
+output/*
+!output/.gitkeep
+*.log
+*.csv
+
+# Sensitive or auth artifacts
+*.pfx
+*.cer
+*.pem
+*.key
+*.json.local
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db
