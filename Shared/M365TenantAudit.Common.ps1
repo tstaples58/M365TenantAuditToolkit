@@ -151,13 +151,18 @@ function Connect-GraphFromConfig {
     else {
         @(
             "Application.Read.All",
+            "AppRoleAssignment.Read.All",
+            "AuditLog.Read.All",
+            "DelegatedPermissionGrant.Read.All",
             "Directory.Read.All",
             "Domain.Read.All",
             "Group.Read.All",
+            "IdentityRiskEvent.Read.All",
             "Organization.Read.All",
             "Policy.Read.All",
             "RoleManagement.Read.Directory",
-            "User.Read.All"
+            "User.Read.All",
+            "UserAuthenticationMethod.Read.All"
         )
     }
 
@@ -297,4 +302,32 @@ function Test-ConfiguredWorkload {
     }
 
     return @($Config.workloads) -contains $Name
+}
+
+function Get-ConfiguredDaysBack {
+    param(
+        [Parameter(Mandatory)]
+        [object]$Config,
+
+        [int]$Override
+    )
+
+    if ($PSBoundParameters.ContainsKey("Override") -and $Override -gt 0) {
+        return $Override
+    }
+
+    if ($Config.PSObject.Properties.Name -contains "defaultDaysBack" -and $Config.defaultDaysBack -gt 0) {
+        return [int]$Config.defaultDaysBack
+    }
+
+    return 30
+}
+
+function ConvertTo-GraphDateTime {
+    param(
+        [Parameter(Mandatory)]
+        [datetime]$Date
+    )
+
+    return $Date.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
 }

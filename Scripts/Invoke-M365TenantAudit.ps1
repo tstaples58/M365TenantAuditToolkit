@@ -25,7 +25,12 @@ else {
         "ExchangeOnline",
         "Teams",
         "SharePoint",
-        "LicenseAndDomains"
+        "LicenseAndDomains",
+        "MfaAndAuthMethods",
+        "SignInAndAuditLogs",
+        "GuestAndExternalAccess",
+        "ConsentAndOAuthApps",
+        "MailboxDelegation"
     )
 }
 
@@ -37,7 +42,12 @@ $scriptMap = @(
     @{ Name = "ExchangeOnline";    Script = "06-Export-ExchangeOnlineReport.ps1" },
     @{ Name = "Teams";             Script = "07-Export-TeamsReport.ps1" },
     @{ Name = "SharePoint";        Script = "08-Export-SharePointReport.ps1" },
-    @{ Name = "LicenseAndDomains"; Script = "09-Export-LicenseAndDomainReport.ps1" }
+    @{ Name = "LicenseAndDomains"; Script = "09-Export-LicenseAndDomainReport.ps1" },
+    @{ Name = "MfaAndAuthMethods"; Script = "10-Export-MfaAndAuthMethodReport.ps1" },
+    @{ Name = "SignInAndAuditLogs"; Script = "11-Export-SignInAndAuditLogReport.ps1" },
+    @{ Name = "GuestAndExternalAccess"; Script = "12-Export-GuestAndExternalAccessReport.ps1" },
+    @{ Name = "ConsentAndOAuthApps"; Script = "13-Export-ConsentAndOAuthAppReport.ps1" },
+    @{ Name = "MailboxDelegation"; Script = "14-Export-MailboxDelegationAndForwardingReport.ps1" }
 )
 
 $manifest = New-Object System.Collections.Generic.List[object]

@@ -2,6 +2,7 @@
   "tenantId": "11111111-2222-3333-4444-555555555555",
   "organizationName": "Contoso",
   "reportOutputPath": "Output",
+  "defaultDaysBack": 30,
   "exchangeOrganization": "contoso.onmicrosoft.com",
   "sharePointAdminUrl": "https://contoso-admin.sharepoint.com",
   "workloads": [
@@ -12,16 +13,26 @@
     "ExchangeOnline",
     "Teams",
     "SharePoint",
-    "LicenseAndDomains"
+    "LicenseAndDomains",
+    "MfaAndAuthMethods",
+    "SignInAndAuditLogs",
+    "GuestAndExternalAccess",
+    "ConsentAndOAuthApps",
+    "MailboxDelegation"
   ],
   "graphScopes": [
     "Application.Read.All",
+    "AppRoleAssignment.Read.All",
+    "AuditLog.Read.All",
+    "DelegatedPermissionGrant.Read.All",
     "Directory.Read.All",
     "Domain.Read.All",
     "Group.Read.All",
+    "IdentityRiskEvent.Read.All",
     "Organization.Read.All",
     "Policy.Read.All",
     "RoleManagement.Read.Directory",
-    "User.Read.All"
+    "User.Read.All",
+    "UserAuthenticationMethod.Read.All"
   ]
 }
